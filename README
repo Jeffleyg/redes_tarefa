@@ -1,0 +1,58 @@
+Jeffley Garçon 2311100023 
+Komi Parfait Moussougan 2211100031
+
+
+PROJETO DE SIMULAÇÃO DE ROTEAMENTO - REDES DE COMPUTADORES
+
+Este projeto simula uma rede de roteadores utilizando sockets UDP e o algoritmo Bellman-Ford distribuído.
+
+## Etapa 01
+
+Esta etapa implementa a estrutura básica dos roteadores, a comunicação via sockets UDP entre vizinhos diretos e a arquitetura multithread.
+
+### Compilação
+
+Para compilar o projeto, certifique-se de ter o GCC e o Make instalados. Em seguida, execute o seguinte comando no terminal, na pasta raiz do projeto:
+
+make
+
+Isso irá gerar o executável chamado "roteador".
+
+### Execução
+
+Antes de executar, configure os arquivos `roteador.config` e `enlaces.config`.
+
+`roteador.config`:
+<ID> <Porta> <IP>
+Exemplo:
+1 25001 127.0.0.1
+2 25002 127.0.0.1
+3 25003 127.0.0.1
+
+`enlaces.config`:
+<ID1> <ID2> <Custo>
+Exemplo:
+1 2 5
+1 3 2
+2 3 1
+
+Para executar, você precisa abrir um terminal para cada roteador que deseja simular. O programa recebe o ID do roteador como argumento de linha de comando.
+
+Exemplo para iniciar 3 roteadores:
+
+**No Terminal 1:**
+./roteador 1
+
+**No Terminal 2:**
+./roteador 2
+
+**No Terminal 3:**
+./roteador 3
+
+Após a inicialização, cada terminal apresentará um menu. Você pode usar a opção "1" para enviar uma mensagem de texto para um roteador vizinho direto. A mensagem será exibida no terminal do roteador de destino.
+
+### Limpeza
+
+Para remover o executável e os arquivos objeto, execute:
+
+make clean
